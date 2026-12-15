@@ -1,0 +1,187 @@
+# Uppdrag: Uppdatera och leverera Curlingappen
+
+## 1. Syfte
+
+Jag utvecklar en mobilanpassad webbapp för Östersunds Curlingklubb.
+
+Jag vill att du uppdaterar de befintliga filerna och levererar en fungerande version som jag kan ladda ner och publicera via GitHub Pages.
+
+**Viktigt: Jag vill ha individuella nedladdningsbara filer direkt i Copilot-chatten, inte en ZIP-fil.**
+
+Du ska själv genomföra filändringarna, kontrollera resultatet och skapa nedladdningslänkar.
+
+## 2. Befintliga filer
+
+Appen består av fem filer:
+
+1. `index.html` – HTML-struktur och sidhuvud.
+2. `style.css` – design, layout och bakgrundsbild.
+3. `app.js` – registreringslogik, stenbedömning och statistik.
+4. `curlinghall_bakgrund.webp` – fotografi från curlinghallen.
+5. `ock_logga.png.png` – Östersunds CK:s logotyp.
+
+Filerna har skapats eller laddats upp i en tidigare Copilot-konversation.
+
+**Börja med att försöka hämta de befintliga filerna.** Om du inte har åtkomst till dem ska du be mig ladda upp dem. Skapa inte en ny app från grunden om originalfilerna finns tillgängliga.
+
+## 3. Ändring 1: Logotyp i sidhuvudet
+
+Lägg till Östersunds CK:s logotyp i appens sidhuvud.
+
+Krav:
+
+- Logotypen ska placeras till vänster om rubriken "Curlingappen".
+- Under rubriken ska texten "Match · Träning · Statistik" visas.
+- Logotypen ska ha en vit bakgrund så att den framträder tydligt.
+- Rekommenderad storlek är 100 × 100 pixlar på dator och 70 × 70 pixlar på mobil.
+- Logotypens proportioner får inte förvrängas.
+- Sidhuvudet ska vara responsivt.
+
+Använd den befintliga bildfilen `ock_logga.png.png`.
+
+## 4. Ändring 2: Curlinghallen som bakgrund
+
+Använd den befintliga bilden `curlinghall_bakgrund.webp` som bakgrund på hela webbappen.
+
+Krav:
+
+- Bilden ska täcka skärmens bakgrund.
+- Bilden ska anpassas till olika skärmstorlekar.
+- Bildens proportioner ska bibehållas.
+- Lägg ett mörkt, halvtransparent lager ovanpå bakgrunden för bättre kontrast.
+- Registreringsformulär och statistik ska visas på ljusa, lätt transparenta paneler.
+- Bakgrundsbilden ska inte försämra användbarheten på mobil.
+
+Använd relativa filsökvägar så att bilderna fungerar när webbappen publiceras via GitHub Pages.
+
+## 5. Ändring 3: Bevara registreringsfunktionerna
+
+Befintlig funktionalitet ska bevaras.
+
+Startsidan ska innehålla:
+
+- Registrera match!
+- Registrera träning!
+- Statistik
+
+Registreringsflödet ska stödja:
+
+- Eget lagnamn.
+- Motståndarlag.
+- Team Curling eller Double Curling.
+- 4, 6, 8 eller 10 omgångar.
+- Registrering av spelarnamn.
+- Bedömning av egna stenar.
+- Poängregistrering efter varje omgång.
+- Möjlighet att gå tillbaka och korrigera tidigare omgång.
+- Avslutning av match eller träning.
+- Statistik över avslutade spel.
+
+Varje sten bedöms enligt:
+
+- Bra sten = 100 %
+- Hyfsad sten = 50 %
+- Missad sten = 0 %
+
+Match och träning ska redovisas separat i statistiken.
+
+## 6. Ändring 4: Korrekt stenfördelning
+
+Kontrollera att stenfördelningen fungerar enligt följande.
+
+### Team Curling
+
+Det egna laget ska registrera exakt åtta stenar per omgång.
+
+Standardfördelning:
+
+| Aktiva spelare | Stenar per spelare |
+|---|---|
+| 4 | 2 + 2 + 2 + 2 |
+| 3 | 3 + 3 + 2 |
+| 2 | 4 + 4 |
+| 1 | 8 |
+
+Detta är appens föreslagna registreringsfördelning för lag med färre än fyra aktiva spelare, inte ett påstående om officiella tävlingsregler.
+
+Spelarna ska registrera sina tilldelade stenar i följd.
+
+Högst fyra spelare har aktiva positioner. En femte registrerad spelare är reserv.
+
+### Double Curling
+
+Exakt två aktiva spelare.
+
+Fem egna stenar per omgång:
+
+- Spelare 1: sten 1 och 5.
+- Spelare 2: sten 2, 3 och 4.
+
+Ändra inte dessa regler utan att uppmärksamma mig på det.
+
+## 7. Tekniska krav
+
+Appen ska:
+
+- Fungera i Microsoft Edge, Chrome och Safari.
+- Vara mobilanpassad.
+- Kunna köras som en statisk webbapp via GitHub Pages.
+- Använda `index.html`, `style.css` och `app.js`.
+- Använda relativa sökvägar till bilder och övriga filer.
+- Inte kräva externa JavaScript-bibliotek för grundfunktionerna.
+- Behålla lokal lagring via `localStorage` tills en databasanslutning uttryckligen beställs.
+
+Inför inte Supabase-anslutning i denna uppdatering.
+
+## 8. Testning
+
+Kontrollera följande innan leverans:
+
+1. Appen öppnas utan JavaScript-syntaxfel.
+2. Östersunds CK:s logotyp visas korrekt.
+3. Curlinghallens bakgrund visas korrekt.
+4. Sidhuvudet fungerar på mobil.
+5. Det går att starta en match.
+6. Det går att starta en träning.
+7. Spelarnamn och spelform kan registreras.
+8. Stenfördelningen blir korrekt.
+9. Stenbedömningen fungerar.
+10. Omgångspoäng kan registreras och korrigeras.
+11. En avslutad match visas i statistiken.
+12. Pågående registrering kan återupptas efter omladdning.
+
+Skilj mellan tester som faktiskt genomförts och sådant som återstår att verifiera.
+
+## 9. Leverans
+
+**Skapa och leverera följande fem filer individuellt:**
+
+1. `index.html`
+2. `style.css`
+3. `app.js`
+4. `curlinghall_bakgrund.webp`
+5. `ock_logga.png.png`
+
+Visa en separat klickbar nedladdningslänk för varje fil.
+
+Jag vill kunna klicka på respektive länk och spara filen på min dator.
+
+Skapa inte en ZIP-fil.
+
+Visa inte enbart koden i chatten som ersättning för filerna.
+
+Om det uppstår ett tekniskt problem med filgenereringen ska du felsöka och försöka åtgärda det innan du avslutar.
+
+Använd tillgängliga verktyg för att faktiskt skapa filerna.
+
+## 10. Slutrapport
+
+När arbetet är klart vill jag ha:
+
+- Fem individuella nedladdningslänkar.
+- Kort sammanfattning av genomförda ändringar.
+- Resultat från genomförda tester.
+- Eventuella kvarstående begränsningar.
+- Kort instruktion för publicering på GitHub Pages.
+
+**Målet är en uppdaterad, körbar curlingapp med Östersunds CK:s logotyp och curlinghallens fotografi som bakgrund, utan att befintliga funktioner går förlorade.**
